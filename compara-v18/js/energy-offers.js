@@ -12,7 +12,7 @@
      term:'12 luni', termEn:'12 months', green:true, greenLabel:'Energie hidro', greenLabelEn:'Hydro energy',
      features:['Preț fix 12 luni','Producător de stat','Factură online'],
      featuresEn:['Fixed price 12 months','State-owned producer','Online billing'],
-     url:'https://client.hidroelectrica.ro/contractare', badge:'Cel mai mic preț', badgeEn:'Lowest price'},
+     url:'https://www.hidroelectrica.ro/article/client-casnic', badge:'Cel mai mic preț', badgeEn:'Lowest price'},
     {provider:'Nova Power & Gas', offer:'Nova Preț fix 3 luni', price:1.17,
      term:'3 luni', termEn:'3 months',
      features:['Preț fix 3 luni','Contract scurt','Contractare online'],

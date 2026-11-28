@@ -73,6 +73,17 @@
     status:function(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
   };
 
+  // Eveniment GA4 „offer_click": click pe butonul unei oferte (link /api/go/<id>).
+  // Se trimite DOAR dacă utilizatorul a acceptat cookies (GA încărcat).
+  document.addEventListener('click',function(e){
+    try{
+      var a=e.target&&e.target.closest?e.target.closest('a[href^="/api/go/"]'):null;
+      if(!a||!window.__caGaLoaded||typeof window.gtag!=='function') return;
+      var id=(a.getAttribute('href')||'').split('/api/go/')[1]||'';
+      window.gtag('event','offer_click',{offer_id:id.split('?')[0].slice(0,60)});
+    }catch(err){}
+  });
+
   var choice=null;
   try{choice=localStorage.getItem(KEY);}catch(e){}
   if(choice==='granted'){ loadGA(); }
