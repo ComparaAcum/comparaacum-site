@@ -1,24 +1,13 @@
 /* ComparaAcum.ro — televiziune, prețuri de listă reale
  * Surse: digi.ro, focussat.ro, orange.ro (prețuri de listă publicate de operatori).
- * Verificat: iulie 2026. */
+ * Verificat: 23 decembrie 2026. */
 (function(){
   var OFFERS = [
-    {provider:'Digi (RCS & RDS)', offer:'Digi TV Digital (cablu)', price:30, tech:'Cablu digital', techEn:'Digital cable',
-     features:['180+ canale','60+ canale HD','3 canale 4K','Decodor/CI+ inclus'],
-     featuresEn:['180+ channels','60+ HD channels','3 4K channels','Decoder/CI+ included'],
-     url:'https://www.digi.ro/servicii/televiziune', badge:'Cel mai bun raport preț/canale', badgeEn:'Best price per channel'},
-    {provider:'Digi (RCS & RDS)', offer:'Digi TV Satelit (DTH)', price:25, from:true, tech:'Satelit', techEn:'Satellite',
-     features:['Pentru zone fără fibră','Grilă mai restrânsă decât pe cablu'],
-     featuresEn:['For areas without fibre','Smaller channel line-up than cable'],
-     url:'https://www.digi.ro/servicii/televiziune'},
-    {provider:'Focus Sat', offer:'Pachet standard satelit', price:44, tech:'Satelit', techEn:'Satellite',
-     features:['Acoperire națională prin satelit','TV online inclus în UE'],
-     featuresEn:['Nationwide satellite coverage','Online TV included in the EU'],
-     url:'https://www.focussat.ro/'},
-    {provider:'Orange', offer:'Home TV (cablu / satelit)', price:0, quote:true, tech:'Cablu / Satelit', techEn:'Cable / Satellite',
-     features:['Reduceri la pachet cu Home Net','Până la 3 receivere suplimentare'],
-     featuresEn:['Discounts bundled with Home Net','Up to 3 extra receivers'],
-     url:'https://www.orange.ro/tv/abonament-tv-satelit/'}
+    {"provider": "Digi (RCS & RDS)", "offer": "Digi TV Analogic (cablu)", "price": 29, "tech": "Cablu analogic", "techEn": "Analogue cable", "features": ["Minim 40 de canale locale și regionale", "Tarif 5,5 €/lună, plătit în lei la cursul BNR"], "featuresEn": ["At least 40 local and regional channels", "€5.5/month, paid in RON at the BNR rate"], "badge": "Cel mai mic preț", "badgeEn": "Lowest price", "url": "https://www.digi.ro/servicii/televiziune"},
+    {"provider": "Digi (RCS & RDS)", "offer": "Digi TV Digital (cablu)", "price": 33, "tech": "Cablu digital", "techEn": "Digital cable", "features": ["Minim 122 de canale", "Zeci de canale HD", "Primul echipament digital gratuit", "Tarif 6,25 €/lună, plătit în lei la cursul BNR"], "featuresEn": ["At least 122 channels", "Dozens of HD channels", "First digital device free", "€6.25/month, paid in RON at the BNR rate"], "badge": "Cel mai bun raport preț/canale", "badgeEn": "Best price per channel", "url": "https://www.digi.ro/servicii/televiziune"},
+    {"provider": "Focus Sat", "offer": "TV Satelit", "price": 47, "from": true, "tech": "Satelit", "techEn": "Satellite", "features": ["Canale românești și internaționale", "Acces gratuit în FOCUS+ (TV online și filme la cerere)"], "featuresEn": ["Romanian and international channels", "Free access to FOCUS+ (online TV and on-demand films)"], "url": "https://www.focussat.ro/"},
+    {"provider": "Orange", "offer": "TV Premium (satelit)", "price": 84, "tech": "Satelit", "techEn": "Satellite", "features": ["131 de canale, din care 29 HD", "Primul receiver/CAM CI+ inclus", "Instalare gratuită", "Promoție: 42 lei/lună pentru contracte pe 24 luni"], "featuresEn": ["131 channels, 29 in HD", "First receiver/CI+ CAM included", "Free installation", "Promo: 42 RON/month on 24-month contracts"], "url": "https://www.orange.ro/tv/abonament-tv-satelit/"},
+    {"provider": "Digi (RCS & RDS)", "offer": "Digi TV Satelit", "price": 0, "quote": true, "tech": "Satelit", "techEn": "Satellite", "features": ["Disponibil în zone fără cablu — verifică adresa pe site-ul Digi"], "featuresEn": ["Available in areas without cable — check your address on Digi’s site"], "url": "https://www.digi.ro/servicii/televiziune"}
   ];
 
   function render(){

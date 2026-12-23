@@ -3,61 +3,18 @@
  * Prețuri finale cu TVA, zona de referință: Rețele Electrice Muntenia (București).
  * ACTUALIZARE: editează DATA_DATE și lista OFFERS la fiecare verificare lunară. */
 (function(){
-  var DATA_DATE = '1 iulie 2026';
-  var DATA_DATE_EN = '1 July 2026';
+  var DATA_DATE = '23 decembrie 2026';
+  var DATA_DATE_EN = '23 December 2026';
 
   var OFFERS = [
-    {provider:'Hidroelectrica', offer:'Viitor Hidro', price:1.06,
-     zones:{muntenia:1.06, oltenia:1.09, transilvania:1.11, moldova:1.14},
-     term:'12 luni', termEn:'12 months', green:true, greenLabel:'Energie hidro', greenLabelEn:'Hydro energy',
-     features:['Preț fix 12 luni','Producător de stat','Factură online'],
-     featuresEn:['Fixed price 12 months','State-owned producer','Online billing'],
-     url:'https://www.hidroelectrica.ro/article/client-casnic', badge:'Cel mai mic preț', badgeEn:'Lowest price'},
-    {provider:'Nova Power & Gas', offer:'Nova Preț fix 3 luni', price:1.17,
-     term:'3 luni', termEn:'3 months',
-     features:['Preț fix 3 luni','Contract scurt','Contractare online'],
-     featuresEn:['Fixed price 3 months','Short contract','Online sign-up'],
-     url:'https://vreaulanova.ro/oferte'},
-    {provider:'PPC Energie', offer:'PPC Fix Online', price:1.19,
-     term:'12 luni', termEn:'12 months',
-     features:['Preț fix 12 luni','App MyPPC','Contractare online'],
-     featuresEn:['Fixed price 12 months','MyPPC app','Online sign-up'],
-     url:'https://www.ppcenergy.ro/energie-electrica/'},
-    {provider:'PPC Energie', offer:'PPC Fix Verde', price:1.24,
-     term:'12 luni', termEn:'12 months', green:true, greenLabel:'Verde 100%', greenLabelEn:'100% green',
-     features:['Preț fix 12 luni','Energie verde certificată'],
-     featuresEn:['Fixed price 12 months','Certified green energy'],
-     url:'https://www.ppcenergy.ro/energie-electrica/'},
-    {provider:'Nova Power & Gas', offer:'Nova Preț fix 12 luni', price:1.27,
-     term:'12 luni', termEn:'12 months',
-     features:['Preț fix 12 luni','Contractare online'],
-     featuresEn:['Fixed price 12 months','Online sign-up'],
-     url:'https://vreaulanova.ro/oferte'},
-    {provider:'PPC Energie', offer:'PPC Energie bluePASS', price:1.28,
-     term:'12 luni', termEn:'12 months', green:true, greenLabel:'Verde 100%', greenLabelEn:'100% green',
-     features:['Preț fix 12 luni','Energie verde'],
-     featuresEn:['Fixed price 12 months','Green energy'],
-     url:'https://www.ppcenergy.ro/energie-electrica/'},
-    {provider:'E.ON Energie România', offer:'Casa Mea Fix', price:1.33,
-     term:'12 luni', termEn:'12 months',
-     features:['Preț fix 12 luni','Factură online','Suport E.ON Myline'],
-     featuresEn:['Fixed price 12 months','Online billing','E.ON Myline support'],
-     url:'https://www.eon.ro/'},
-    {provider:'PPC Energie', offer:'PPC Relaxat', price:1.36,
-     term:'12 luni', termEn:'12 months',
-     features:['Preț fix 12 luni','Fără angajament online'],
-     featuresEn:['Fixed price 12 months','No online commitment'],
-     url:'https://www.ppcenergy.ro/energie-electrica/'},
-    {provider:'Engie România', offer:'Engie Fix Acasă', price:1.37,
-     term:'până la 30 sept. 2026', termEn:'until 30 Sep 2026',
-     features:['Preț fix','Factură online'],
-     featuresEn:['Fixed price','Online billing'],
-     url:'https://www.engie.ro/electricitate/'},
-    {provider:'Electrica Furnizare', offer:'Electrica Casa', price:1.45,
-     term:'nedeterminat', termEn:'open-ended',
-     features:['Preț valabil până la 31 dec. 2026'],
-     featuresEn:['Price valid until 31 Dec 2026'],
-     url:'https://www.electricafurnizare.ro/'}
+    {"provider": "Hidroelectrica", "offer": "Oferta HE Viitor Hidro", "price": 1.19, "term": "1 an", "termEn": "1 year", "green": true, "greenLabel": "Energie regenerabilă", "greenLabelEn": "Renewable energy", "features": ["Preț variabil", "Producător de stat", "Ofertă valabilă pentru decembrie 2026"], "featuresEn": ["Variable price", "State-owned producer", "Offer valid for December 2026"], "badge": "Cel mai mic preț", "badgeEn": "Lowest price", "url": "https://www.hidroelectrica.ro/article/client-casnic"},
+    {"provider": "Hidroelectrica", "offer": "HIDROFIX", "price": 1.23, "term": "1 an", "termEn": "1 year", "features": ["Preț fix 1 an", "Fără taxă fixă", "Ofertă valabilă pentru decembrie 2026"], "featuresEn": ["Fixed price, 1 year", "No fixed fee", "Offer valid for December 2026"], "url": "https://www.hidroelectrica.ro/article/client-casnic"},
+    {"provider": "Nova Power & Gas", "offer": "Nova Preț fix 24 luni", "price": 1.46, "term": "2 ani", "termEn": "2 years", "features": ["Preț fix 24 luni", "Ofertă valabilă până la 31.12.2026"], "featuresEn": ["Fixed price, 24 months", "Offer valid until 31 Dec 2026"], "url": "https://vreaulanova.ro/oferte"},
+    {"provider": "Engie România", "offer": "ElectriGaz", "price": 1.6, "term": "sub 1 an", "termEn": "under 1 year", "features": ["Preț variabil", "Ofertă valabilă 18.12.2026 – 04.01.2027"], "featuresEn": ["Variable price", "Offer valid 18 Dec 2026 – 4 Jan 2027"], "url": "https://www.engie.ro/electricitate/"},
+    {"provider": "E.ON Energie România", "offer": "Green Home", "price": 1.73, "term": "sub 1 an", "termEn": "under 1 year", "green": true, "greenLabel": "Energie regenerabilă", "greenLabelEn": "Renewable energy", "features": ["Preț variabil", "Ofertă valabilă pentru decembrie 2026"], "featuresEn": ["Variable price", "Offer valid for December 2026"], "url": "https://www.eon.ro/"},
+    {"provider": "PPC Energie", "offer": "PPC Fix", "price": 1.73, "term": "2 ani", "termEn": "2 years", "features": ["Preț fix 2 ani", "Componentă fixă 0,29 lei/zi, inclusă în preț"], "featuresEn": ["Fixed price, 2 years", "Fixed component 0.29 RON/day, included in price"], "url": "https://www.ppcenergy.ro/energie-electrica/"},
+    {"provider": "PPC Energie", "offer": "PPC Relaxat", "price": 1.75, "term": "1 an", "termEn": "1 year", "features": ["Preț fix 1 an", "Abonament servicii asistență 0,79 lei/zi cu TVA, neinclus în preț"], "featuresEn": ["Fixed price, 1 year", "Assistance subscription 0.79 RON/day incl. VAT, not included in price"], "url": "https://www.ppcenergy.ro/energie-electrica/"},
+    {"provider": "Electrica Furnizare", "offer": "Verde Protect (clienți noi)", "price": 1.83, "term": "nedeterminat", "termEn": "open-ended", "features": ["Doar clienți noi", "Componentă fixă 0,76 lei/zi, inclusă în preț", "Ofertă valabilă până la 29.12.2026"], "featuresEn": ["New customers only", "Fixed component 0.76 RON/day, included in price", "Offer valid until 29 Dec 2026"], "url": "https://www.electricafurnizare.ro/"}
   ];
 
   var ICONS = {'Hidroelectrica':'<svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"/></svg>','Nova Power & Gas':'<svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>','PPC Energie':'<svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/><path d="M12 22v-5"/></svg>','E.ON Energie România':'<svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/></svg>','Engie România':'<svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.2-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.5-2.3 1-3 0 1.4 1.1 2.5 2.5 2.5z"/></svg>','Electrica Furnizare':'<svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>'};

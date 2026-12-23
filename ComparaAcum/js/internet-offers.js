@@ -1,30 +1,12 @@
 /* ComparaAcum.ro — internet fix (fibră), prețuri de listă reale
  * Surse: digi.ro, orange.ro, vodafone.ro (prețuri de listă publicate de operatori).
- * Verificat: iulie 2026. Prețurile promoționale/condiționate sunt marcate explicit. */
+ * Verificat: 23 decembrie 2026. Prețurile promoționale/condiționate sunt marcate explicit. */
 (function(){
   var OFFERS = [
-    {provider:'Digi (RCS & RDS)', offer:'FiberLink 500', price:30, down:'500 Mbps', up:'250 Mbps',
-     features:['Fibră optică FTTH','Router Wi-Fi inclus','Fără costuri de instalare'],
-     featuresEn:['FTTH optical fibre','Wi-Fi router included','No installation fees'],
-     url:'https://www.digi.ro/servicii/internet/internet-fix', badge:'Cel mai mic preț', badgeEn:'Lowest price'},
-    {provider:'Digi (RCS & RDS)', offer:'FiberLink 1000', price:40, down:'940 Mbps', up:'450 Mbps',
-     features:['Fibră optică FTTH','Router Wi-Fi 6','Ideal pentru familii'],
-     featuresEn:['FTTH optical fibre','Wi-Fi 6 router','Great for families'],
-     url:'https://www.digi.ro/servicii/internet/internet-fix'},
-    {provider:'Digi (RCS & RDS)', offer:'FiberLink 2.5G / 10G', price:50, from:true, down:'2,5–10 Gbps', up:'—',
-     features:['Doar în orașele mari','Necesită echipamente compatibile'],
-     featuresEn:['Big cities only','Requires compatible equipment'],
-     url:'https://www.digi.ro/servicii/internet/internet-fix'},
-    {provider:'Orange', offer:'Home Net 1000', price:55, euro:'11 €', down:'1000 Mbps', up:'500 Mbps',
-     features:['Router Wi-Fi inclus','Reduceri la pachet cu mobil/TV'],
-     featuresEn:['Wi-Fi router included','Discounts when bundled with mobile/TV'],
-     url:'https://www.orange.ro/internet/abonament-home-net-fibra/'},
-    {provider:'Vodafone', offer:'Internet fix până la 1 Gbps', price:25, from:true, euro:'de la 4,9 €', euroEn:'from €4.9', down:'până la 1 Gbps', downEn:'up to 1 Gbps', up:'—',
-     cond:'preț condiționat: pentru clienții cu abonament mobil Vodafone; ofertele standard diferă',
-     condEn:'conditional price: for customers with a Vodafone mobile plan; standard offers differ',
-     features:['Router Wi-Fi inclus','Promoții pentru clienții de mobil'],
-     featuresEn:['Wi-Fi router included','Promos for mobile customers'],
-     url:'https://www.vodafone.ro/serviciifixe/internet'}
+    {"provider": "Digi (RCS & RDS)", "offer": "FiberLink 500", "price": 33, "euro": "6,25 €", "down": "500 Mbps", "up": "250 Mbps", "cond": "tarif în euro, plătit în lei la cursul BNR (≈5,35 lei/€); cu voucherul reducere50: −50% în primele 4 luni", "condEn": "priced in euro, paid in RON at the BNR rate (≈5.35 RON/€); with voucher reducere50: 50% off the first 4 months", "features": ["Fibră optică", "Primul router gratuit", "Contract 12 sau 24 luni"], "featuresEn": ["Optical fibre", "First router free", "12 or 24-month contract"], "badge": "Cel mai mic preț", "badgeEn": "Lowest price", "url": "https://www.digi.ro/servicii/internet/internet-fix"},
+    {"provider": "Digi (RCS & RDS)", "offer": "FiberLink 1000", "price": 44, "euro": "8,25 €", "down": "940 Mbps", "up": "450 Mbps", "cond": "tarif în euro, plătit în lei la cursul BNR (≈5,35 lei/€); cu voucherul reducere50: −50% în primele 4 luni", "condEn": "priced in euro, paid in RON at the BNR rate (≈5.35 RON/€); with voucher reducere50: 50% off the first 4 months", "features": ["Fibră optică", "Ideal pentru familii", "Contract 12 sau 24 luni"], "featuresEn": ["Optical fibre", "Great for families", "12 or 24-month contract"], "url": "https://www.digi.ro/servicii/internet/internet-fix"},
+    {"provider": "Orange", "offer": "Fibră 1000", "price": 44, "down": "940 Mbps", "up": "480 Mbps", "cond": "preț de listă; promoție 31 lei/lună pentru contracte noi pe 24 de luni", "condEn": "list price; promo 31 RON/month for new 24-month contracts", "features": ["Router Wi-Fi 6 inclus", "Instalare gratuită", "Contract 24 luni"], "featuresEn": ["Wi-Fi 6 router included", "Free installation", "24-month contract"], "url": "https://www.orange.ro/internet/"},
+    {"provider": "Vodafone", "offer": "Ultra Net (500 / 1000 Mbps)", "price": 51, "euro": "9,50 €", "down": "până la 940 Mbps", "downEn": "up to 940 Mbps", "up": "50 Mbps", "cond": "preț standard de la luna 25; promoție de Crăciun (clienți noi, 24 luni, până la 31 dec. 2026): 6 €/lună (~32 lei) în primele 12 luni, 8 € în lunile 13–24", "condEn": "standard price from month 25; Christmas promo (new customers, 24 months, until 31 Dec 2026): €6/month (~32 RON) for the first 12 months, €8 in months 13–24", "features": ["Ultra Wi-Fi Booster inclus", "Instalare gratuită (contract 24 luni)", "Rețea HFC (coaxial)"], "featuresEn": ["Ultra Wi-Fi Booster included", "Free installation (24-month contract)", "HFC (coaxial) network"], "url": "https://www.vodafone.ro/serviciifixe/internet"}
   ];
 
   function render(){

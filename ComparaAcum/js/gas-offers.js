@@ -1,26 +1,19 @@
 /* ComparaAcum.ro — gaze naturale, date reale (clienți casnici)
  * Cadru: OUG 12/2026 (1 apr. 2026 – 31 mar. 2027): factura = min(preț contract, preț de referință);
- * efectiv, prețul final cu TVA nu depășește 0,31 lei/kWh. Ofertele competitive: ~0,28–0,30 lei/kWh.
- * Surse: ANRE/POSF, Monitorul Oficial (OUG 12/2026), paginile furnizorilor. Verificat: iulie 2026. */
+ * efectiv, prețul final cu TVA nu depășește 0,31 lei/kWh. Ofertele competitive: ~0,30 lei/kWh.
+ * Surse: ANRE/POSF, Monitorul Oficial (OUG 12/2026), paginile furnizorilor. Verificat: 23 decembrie 2026. */
 (function(){
   var CAP = 0.31;
-  var COMPETITIVE = 0.28;
+  var COMPETITIVE = 0.30;
 
   var OFFERS = [
-    {provider:'Nova Power & Gas', offer:'Nova Casnic preț fix 12 luni', price:0.30, approx:true,
-     note:'conform datelor ANRE (apr. 2026)', noteEn:'per ANRE data (Apr 2026)',
-     term:'12 luni', termEn:'12 months', url:'https://vreaulanova.ro/oferte',
-     badge:'Printre cele mai ieftine', badgeEn:'Among the cheapest'},
-    {provider:'E.ON Energie România', offer:'Pachetul Standard Gaz', price:CAP, capped:true,
-     term:'nedeterminat', termEn:'open-ended', url:'https://www.eon.ro/'},
-    {provider:'PPC Energie', offer:'PPC Gaz Easy', price:CAP, capped:true,
-     term:'12 luni', termEn:'12 months', url:'https://www.ppcenergy.ro/gaze-naturale/'},
-    {provider:'Engie România', offer:'Oferte gaze Engie', price:CAP, capped:true,
-     term:'12 luni', termEn:'12 months', url:'https://www.engie.ro/gaze-naturale/'},
-    {provider:'Premier Energy', offer:'Ofertă gaze casnic', price:CAP, capped:true,
-     term:'12 luni', termEn:'12 months', url:'https://premierenergy.ro/'},
-    {provider:'Electrica Furnizare', offer:'Gaz Stabil', price:CAP, capped:true,
-     term:'nedeterminat', termEn:'open-ended', url:'https://www.electricafurnizare.ro/'}
+    {"provider": "Nova Power & Gas", "offer": "NOVA Casnic", "price": 0.3, "approx": true, "note": "estimare după comparatorul ANRE (dec. 2026): ≈0,297 lei/kWh cu TVA", "noteEn": "estimate from the ANRE comparator (Dec 2026): ≈0.297 RON/kWh incl. VAT", "term": "vezi contractul", "termEn": "see contract", "badge": "Printre cele mai ieftine", "badgeEn": "Among the cheapest", "url": "https://vreaulanova.ro/oferte"},
+    {"provider": "MVM Energy", "offer": "Ofertă gaze casnic", "price": 0.3, "approx": true, "note": "estimare după comparatorul ANRE (dec. 2026): ≈0,297 lei/kWh cu TVA", "noteEn": "estimate from the ANRE comparator (Dec 2026): ≈0.297 RON/kWh incl. VAT", "term": "vezi contractul", "termEn": "see contract", "url": "https://www.mvmromania.ro/"},
+    {"provider": "Premier Energy", "offer": "Oferta standard", "price": CAP, "capped": true, "term": "vezi contractul", "termEn": "see contract", "url": "https://premierenergy.ro/"},
+    {"provider": "Engie România", "offer": "ElectriGaz", "price": CAP, "capped": true, "term": "vezi contractul", "termEn": "see contract", "url": "https://www.engie.ro/gaze-naturale/"},
+    {"provider": "E.ON Energie România", "offer": "Duo Assist Pro", "price": CAP, "capped": true, "term": "vezi contractul", "termEn": "see contract", "url": "https://www.eon.ro/"},
+    {"provider": "PPC Energie", "offer": "PPC Gaz Online", "price": CAP, "capped": true, "term": "vezi contractul", "termEn": "see contract", "url": "https://www.ppcenergy.ro/gaze-naturale/"},
+    {"provider": "Electrica Furnizare", "offer": "Gaz Stabil", "price": CAP, "capped": true, "term": "vezi contractul", "termEn": "see contract", "url": "https://www.electricafurnizare.ro/"}
   ];
 
   function fmt(n){ return n.toFixed(2).replace('.', ','); }
@@ -43,14 +36,14 @@
     var t=isEN?{
       calc:'Estimate for:', c1:'300 kWh/month (cooking + hot water)', c2:'600 kWh/month (small home, heating)',
       c3:'1000 kWh/month (average home, winter)', c4:'1500 kWh/month (house, winter)',
-      maxBill:'Guaranteed maximum bill (OUG 12/2026 cap, 0.31 RON/kWh):', compBill:'With a competitive offer (~0.28 RON/kWh):',
+      maxBill:'Guaranteed maximum bill (OUG 12/2026 cap, 0.31 RON/kWh):', compBill:'With a competitive offer (~0.30 RON/kWh):',
       perMonth:'RON/month', see:'See provider offer →', term:'Contract',
       capLbl:'≤ 0,31 RON', capNote:'effective cap — OUG 12/2026: you pay the lower of your contract price and the monthly reference price, applied automatically',
       perKwh:'/ kWh (incl. VAT)'
     }:{
       calc:'Estimează pentru:', c1:'300 kWh/lună (gătit + apă caldă)', c2:'600 kWh/lună (locuință mică, încălzire)',
       c3:'1000 kWh/lună (locuință medie, iarna)', c4:'1500 kWh/lună (casă, iarna)',
-      maxBill:'Factura maximă garantată (plafon OUG 12/2026, 0,31 lei/kWh):', compBill:'Cu o ofertă competitivă (~0,28 lei/kWh):',
+      maxBill:'Factura maximă garantată (plafon OUG 12/2026, 0,31 lei/kWh):', compBill:'Cu o ofertă competitivă (~0,30 lei/kWh):',
       perMonth:'lei/lună', see:'Vezi oferta furnizorului →', term:'Contract',
       capLbl:'≤ 0,31 lei', capNote:'plafon efectiv — OUG 12/2026: plătești automat minimul dintre prețul din contract și prețul de referință lunar',
       perKwh:'/ kWh (cu TVA)'
