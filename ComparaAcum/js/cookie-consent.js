@@ -60,7 +60,9 @@
       '#ca-cookie-banner .ca-cb-actions{display:flex;gap:.6rem;flex:0 0 auto;}'+
       '#ca-cookie-banner .ca-cb-btn{cursor:pointer;border-radius:8px;padding:.6rem 1.1rem;font-size:.85rem;font-weight:700;border:1px solid rgba(255,255,255,.2);}'+
       '#ca-cookie-banner .ca-cb-acc{background:#ffd740;color:#0a0a0f;border-color:#ffd740;}'+
-      '#ca-cookie-banner .ca-cb-dec{background:transparent;color:#c9c9d4;}';
+      '#ca-cookie-banner .ca-cb-dec{background:transparent;color:#c9c9d4;}'+
+      'body:has(#ca-cookie-banner) #bruno-fab{display:none;}'+
+      '@media(max-height:700px){#ca-cookie-banner{padding:.6rem .75rem;}#ca-cookie-banner .ca-cb-inner{gap:.5rem;}#ca-cookie-banner .ca-cb-text{font-size:.74rem;line-height:1.4;}#ca-cookie-banner .ca-cb-btn{padding:.45rem .8rem;font-size:.78rem;}}';
     document.head.appendChild(st);
     document.body.appendChild(d);
     d.querySelector('.ca-cb-acc').addEventListener('click',function(){setChoice('granted');});
@@ -91,4 +93,28 @@
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',showBanner);
     else showBanner();
   }
+})();
+
+/* Avertisment „faza de lansare” pe paginile cu date reale.
+ * Casă și Sănătate au propriul avertisment (date demonstrative) direct în HTML.
+ * La lansare: șterge acest bloc. */
+(function(){
+  var PAGES=['','index','rezultate','rezultate-energie','rezultate-gaze','rezultate-internet','rezultate-tv',
+    'en','en/index-en','en/results-rca-en','en/results-energy-en','en/results-gas-en','en/results-internet-en','en/results-tv-en'];
+  function show(){
+    var page=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\.html$/,'');
+    var h1=document.querySelector('h1');
+    if(PAGES.indexOf(page)===-1||!h1||document.getElementById('ca-launch-note')) return;
+    var isEN=(document.documentElement.lang||'ro').toLowerCase().indexOf('en')===0;
+    var title=isEN?'Platform in launch phase.':'Platformă în faza de lansare.';
+    var msg=isEN?'We have no partnerships with providers yet. Always check the price and terms on the provider’s website before deciding.'
+                :'Încă nu avem parteneriate cu furnizorii. Verifică întotdeauna prețul și condițiile pe site-ul furnizorului înainte să decizi.';
+    var d=document.createElement('div');
+    d.id='ca-launch-note';
+    d.style.cssText='max-width:760px;margin:1rem auto;background:rgba(255,215,64,.08);border:1px solid rgba(255,215,64,.3);border-radius:12px;padding:.85rem 1.25rem;font-size:.9rem;line-height:1.6;color:var(--text-secondary);text-align:left;';
+    d.innerHTML='<strong style="color:var(--warning);">'+title+'</strong> '+msg;
+    h1.parentNode.insertBefore(d,h1);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',show);
+  else show();
 })();

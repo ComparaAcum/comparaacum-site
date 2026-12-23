@@ -191,3 +191,33 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 .bruno-reset:hover{background:#fff}
 
 .ca-ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-0.12em;flex-shrink:0}
+
+/* ===== iPhone Duo și ecrane intermediare (dec. 2026) ===== */
+/* Meniul complet are nevoie de ~1210px; sub această lățime folosim butonul ☰ */
+@media(max-width:1250px){
+  .navbar-toggle{display:block;margin-left:auto}
+  .navbar-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:.1rem;background:rgba(10,10,15,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow);padding:.75rem 1.5rem 1.25rem;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow-y:auto}
+  .navbar-links.open{display:flex}
+  .navbar-links>a{padding:.7rem .25rem;font-size:1rem}
+  .nav-dropdown{width:100%}
+  .nav-dropdown>a{padding:.7rem .25rem;font-size:1rem}
+  .dropdown-menu{position:static;transform:none;min-width:0;box-shadow:none;border:none;background:transparent;padding:0 0 .35rem .75rem}
+  .navbar-links .dropdown-menu a{padding:.5rem .25rem;font-size:.95rem}
+  .navbar-links a.navbar-cta{padding:.75rem 1.2rem!important;font-size:.95rem!important;text-align:center;margin-top:.6rem}
+}
+/* Ecran exterior Duo (382px) și telefoane înguste: bara de sus să încapă */
+@media(max-width:480px){
+  .navbar{padding-left:1rem;padding-right:1rem;gap:.75rem}
+  .navbar-logo{font-size:1.2rem}
+  .result-card-top{grid-template-columns:minmax(0,1fr) auto;gap:.6rem}
+}
+/* Butonul de trimitere din formularele simple nu mai iese din formular */
+form:not(.widget-form)>.widget-submit{grid-column:auto!important}
+/* Pagina de contact: o singură coloană pe ecrane înguste */
+@media(max-width:700px){
+  .section-inner>div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:minmax(0,1fr)!important}
+}
+/* Tabelele lungi (politici) se derulează în loc să lățească pagina */
+@media(max-width:700px){
+  table{display:block;width:100%;overflow-x:auto}
+}

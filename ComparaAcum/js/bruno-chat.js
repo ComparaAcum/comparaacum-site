@@ -76,6 +76,36 @@
   document.body.appendChild(fab);
   document.body.appendChild(panel);
 
+  // iOS Safari: la scroll, zona vizibilă poate aluneca față de elementele „fixed”
+  // (bug WebKit 297779). Readucem butonul în colțul din dreapta jos.
+  var vv = window.visualViewport;
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (vv && isIOS) {
+    var GAP = 20, raf = 0, later = 0;
+    var pinFab = function () {
+      raf = 0;
+      if (vv.scale > 1.01) { fab.style.bottom = ""; return; }   // utilizatorul a mărit pagina
+      var r = fab.getBoundingClientRect();
+      if (!r.height) return;                                    // butonul e ascuns
+      var off = Math.round(vv.offsetTop + vv.height - GAP - r.bottom);
+      if (Math.abs(off) > 1) {
+        var cur = parseFloat(fab.style.bottom);
+        if (isNaN(cur)) cur = GAP;
+        fab.style.bottom = (cur - off) + "px";
+      }
+    };
+    var schedule = function () {
+      if (!raf) raf = requestAnimationFrame(pinFab);
+      clearTimeout(later); later = setTimeout(pinFab, 250);
+    };
+    vv.addEventListener("scroll", schedule);
+    vv.addEventListener("resize", schedule);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+  }
+
   var msgsEl = panel.querySelector("#bc-msgs");
   var inputEl = panel.querySelector("#bc-input");
   var sendEl = panel.querySelector("#bc-send");
