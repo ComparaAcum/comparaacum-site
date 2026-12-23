@@ -40,7 +40,7 @@
   }
 
   window.CATv={render:render};
-  function loadOffers(){try{fetch('/api/offers?cat=tv').then(function(r){return r.ok?r.json():Promise.reject();}).then(function(rows){if(Array.isArray(rows)&&rows.length){OFFERS=rows;render();}}).catch(function(){});}catch(e){}}
+  function loadOffers(){try{fetch('/api/offers?cat=tv').then(function(r){return r.ok?r.json():Promise.reject();}).then(function(rows){if(Array.isArray(rows)&&rows.length){OFFERS=rows;render();if(window.CAMeta) window.CAMeta(rows);}}).catch(function(){});}catch(e){}}
   function boot(){render();loadOffers();}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
   else boot();

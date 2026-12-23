@@ -90,12 +90,12 @@ document.addEventListener('click',function(e){
   <div style="background:rgba(255,215,64,.08);border:1px solid rgba(255,215,64,.3);border-radius:12px;padding:1rem 1.25rem;display:flex;gap:.75rem;align-items:flex-start;">
     <span style="font-size:1.2rem;flex-shrink:0;"><svg class="ca-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg></span>
     <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.6;margin:0;">
-      <strong style="color:var(--success);">Date reale.</strong> La gaze, prin <strong>OUG 12/2026</strong> plătești automat minimul dintre prețul din contract și prețul de referință lunar — efectiv maximum <strong>0,31 lei/kWh</strong> cu TVA (1 apr. 2026 – 31 mar. 2027). Mai jos: furnizorii activi și ofertele lor publicate. Verificat: decembrie 2026.
+      <strong style="color:var(--success);">Date reale.</strong> La gaze, prin <strong>OUG 12/2026</strong> plătești automat minimul dintre prețul din contract și prețul de referință lunar — efectiv maximum <strong>0,31 lei/kWh</strong> cu TVA (1 apr. 2026 – 31 mar. 2027). Mai jos: furnizorii activi și ofertele lor publicate. Verificat: <span data-ca-date="month">decembrie 2026</span>.
     </p>
   </div>
 </div>
   <h1>Compară furnizori de gaze naturale</h1>
-  <p>7 furnizori · Protecție automată OUG 12/2026 · Verificat: decembrie 2026</p>
+  <p><span data-ca-providers>7</span> furnizori · Protecție automată OUG 12/2026 · Verificat: <span data-ca-date="month">decembrie 2026</span></p>
 </div>
 <div style="max-width:1100px;margin:2rem auto;padding:0 2rem;">
   <div class="bruno-bar">
@@ -103,7 +103,7 @@ document.addEventListener('click',function(e){
   <p>Salut, sunt <strong>Bruno</strong>! La gaze ești protejat automat de plafonul OUG 12/2026 — uite ce oferă furnizorii.</p>
 </div>
   <div id="gas-app"></div>
-  <p style="text-align:center;color:var(--text-muted);font-size:.8rem;margin-top:2rem;line-height:1.7;">Surse: <a href="https://posf.ro/comparator?comparatorType=gas" target="_blank" rel="noopener" style="color:var(--accent);">Comparatorul oficial ANRE (POSF)</a>, OUG 12/2026 (Monitorul Oficial) și paginile furnizorilor · verificat decembrie 2026.<br/>ComparaAcum.ro nu are în prezent parteneriate comerciale cu furnizorii listați — linkurile duc direct la ofertele acestora.</p>
+  <p style="text-align:center;color:var(--text-muted);font-size:.8rem;margin-top:2rem;line-height:1.7;">Surse: <a href="https://posf.ro/comparator?comparatorType=gas" target="_blank" rel="noopener" style="color:var(--accent);">Comparatorul oficial ANRE (POSF)</a>, OUG 12/2026 (Monitorul Oficial) și paginile furnizorilor · verificat <span data-ca-date="month">decembrie 2026</span>.<br/>ComparaAcum.ro nu are în prezent parteneriate comerciale cu furnizorii listați — linkurile duc direct la ofertele acestora.</p>
 </div>
 <section id="notify-form" style="padding:3rem 2rem;">
   <div style="max-width:600px;margin:0 auto;background:var(--bg-card);border:1px solid var(--border-accent);border-radius:var(--radius-lg);padding:2.5rem;text-align:center;box-shadow:var(--shadow-accent);">
@@ -186,7 +186,8 @@ document.addEventListener('click',function(e){var l=document.querySelector('.nav
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase-config.js"></script>
 <script src="js/auth.js"></script>
-<script src="js/gas-offers.js"></script>
+<script src="js/offers-meta.js?v=1"></script>
+<script src="js/gas-offers.js?v=2"></script>
 <script src="js/bruno-chat.js?v=43"></script>
 </body>
 </html>

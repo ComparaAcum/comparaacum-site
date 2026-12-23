@@ -108,7 +108,7 @@
   function loadOffers(){
     try{
       fetch('/api/offers?cat=energie').then(function(r){return r.ok?r.json():Promise.reject();})
-        .then(function(rows){ if(Array.isArray(rows)&&rows.length){ OFFERS=rows; render(); } })
+        .then(function(rows){ if(Array.isArray(rows)&&rows.length){ OFFERS=rows; render(); if(window.CAMeta) window.CAMeta(rows); } })
         .catch(function(){});
     }catch(e){}
   }
